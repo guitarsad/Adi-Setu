@@ -1,0 +1,181 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant hc (&:is(.hc *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* GoI palette */
+  --color-gov-blue: var(--gov-blue);
+  --color-gov-blue-dark: var(--gov-blue-dark);
+  --color-gov-blue-tint: var(--gov-blue-tint);
+  --color-saffron: var(--saffron);
+  --color-gov-green: var(--gov-green);
+  --color-ashoka-navy: var(--ashoka-navy);
+  --color-ink: var(--ink);
+  --color-warn: var(--warn);
+
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* GoI tokens */
+  --gov-blue: #13448F;
+  --gov-blue-dark: #0E3470;
+  --gov-blue-tint: #F4F6FB;
+  --saffron: #FF671F;
+  --gov-green: #0F7A06;
+  --ashoka-navy: #000080;
+  --ink: #1F2937;
+  --warn: #B8552F;
+
+  /* Mapped semantics */
+  --background: #FFFFFF;
+  --foreground: #1F2937;
+  --card: #FFFFFF;
+  --card-foreground: #1F2937;
+  --popover: #FFFFFF;
+  --popover-foreground: #1F2937;
+  --primary: #13448F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4F6FB;
+  --secondary-foreground: #13448F;
+  --muted: #F4F6FB;
+  --muted-foreground: #5C6B7A;
+  --accent: #FF671F;
+  --accent-foreground: #FFFFFF;
+  --destructive: #B8552F;
+  --destructive-foreground: #FFFFFF;
+  --border: #D9E1EC;
+  --input: #D9E1EC;
+  --ring: #13448F;
+}
+
+/* High contrast theme */
+.hc {
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #FFFFFF;
+  --secondary: #FFFFFF;
+  --secondary-foreground: #000000;
+  --muted: #FFFFFF;
+  --muted-foreground: #000000;
+  --accent: #000000;
+  --accent-foreground: #FFFFFF;
+  --border: #000000;
+  --input: #000000;
+  --ring: #000000;
+  --ink: #000000;
+  --gov-blue: #000000;
+  --gov-blue-dark: #000000;
+  --gov-blue-tint: #FFFFFF;
+  --saffron: #000000;
+  --gov-green: #000000;
+}
+
+html {
+  font-size: var(--base-font-size, 16px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
+  :focus-visible {
+    outline: 2px solid var(--gov-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .hc :focus-visible {
+    outline: 3px solid #000;
+  }
+  /* Native buttons don't get a pointer cursor by default. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  /* Smooth, consistent hover/focus feedback. */
+  a, button, [role="button"], input, select, textarea {
+    transition: color 180ms ease, background-color 180ms ease,
+      border-color 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gov-blue);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  &:focus { left: 0; }
+}
+
+@utility tricolor-strip {
+  height: 4px;
+  background: linear-gradient(to right, #FF671F 0 33.33%, #FFFFFF 33.33% 66.66%, #0F7A06 66.66% 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+@utility chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: var(--gov-blue-tint);
+  color: var(--gov-blue);
+}
