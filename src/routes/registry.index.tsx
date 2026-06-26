@@ -63,7 +63,7 @@ function RegistryPage() {
         <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
           <div className="md:col-span-2 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} placeholder="Search name, ID or village" aria-label="Search" className="w-full rounded-md border border-border pl-9 pr-3 py-2 text-sm" />
+            <input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} placeholder="Search name, Adi Setu ID or village" aria-label="Search" className="w-full rounded-md border border-border pl-9 pr-3 py-2 text-sm" />
           </div>
           <select aria-label="State" className={selectCls} value={state} onChange={e => { setState(e.target.value); setPage(1); }}>
             <option value="">All states</option>
@@ -96,7 +96,7 @@ function RegistryPage() {
         <table className="w-full text-sm">
           <thead className="bg-gov-blue-tint text-ink">
             <tr>
-              {["Artisan ID", "Name", "Craft", "State / District", "Tribe", "Lang", "Channel", "Verified", "Consent", "Source", "Dedup"].map(h => (
+              {["Adi Setu ID", "Name", "Craft", "State / District", "Tribe", "Lang", "Channel", "Verified", "Consent", "Source", "Dedup"].map(h => (
                 <th key={h} className="text-left font-semibold px-3 py-2 whitespace-nowrap">{h}</th>
               ))}
             </tr>

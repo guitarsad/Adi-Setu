@@ -186,7 +186,7 @@ function Dashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-muted-foreground">
-              <tr><th className="py-2 px-2">ID</th><th className="px-2">Name</th><th className="px-2">Craft</th><th className="px-2">State</th><th className="px-2">Channel</th><th className="px-2">Date</th></tr>
+              <tr><th className="py-2 px-2">Adi Setu ID</th><th className="px-2">Name</th><th className="px-2">Craft</th><th className="px-2">State</th><th className="px-2">Channel</th><th className="px-2">Date</th></tr>
             </thead>
             <tbody>
               {recent.map(a => (

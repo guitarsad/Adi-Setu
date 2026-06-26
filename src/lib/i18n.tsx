@@ -10,7 +10,7 @@ const dict: Record<string, { en: string; hi: string }> = {
   "nav.about": { en: "About", hi: "परिचय" },
 
   "brand.name": { en: "Adi Setu", hi: "आदि सेतु" },
-  "brand.tagline": { en: "National Tribal Artisan Registry", hi: "राष्ट्रीय जनजातीय कारीगर रजिस्ट्री" },
+  "brand.tagline": { en: "One identity. One bridge.", hi: "एक पहचान। एक सेतु।" },
   "brand.ministry": { en: "Ministry of Tribal Affairs", hi: "जनजातीय कार्य मंत्रालय" },
   "brand.gov": { en: "Government of India (illustrative)", hi: "भारत सरकार (निदर्शनात्मक)" },
 

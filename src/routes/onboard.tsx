@@ -568,7 +568,10 @@ function Step7Done({ id, data, merged, onView, onAnother }: { id: string; data: 
           <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center text-gov-blue"><User className="h-6 w-6" /></div>
           <div>
             <div className="font-bold">{data.name || "New Artisan"}</div>
-            <div className="text-xs font-mono text-muted-foreground">{id}</div>
+            <div className="mt-1 inline-flex items-center gap-2 rounded-md bg-white border border-gov-blue/20 px-2 py-0.5">
+              <span className="text-xs font-semibold text-gov-blue">Adi Setu ID</span>
+              <span className="text-xs font-mono font-bold text-gov-blue">{id}</span>
+            </div>
           </div>
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
